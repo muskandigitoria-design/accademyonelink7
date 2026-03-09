@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero To Hero Advisor – Best Stock Market Trading Tips & Signals</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Zero To Hero Advisor – Expert stock market trading tips, live trade signals & analysis with 95% accuracy. 12+ years experience. Join our Telegram channel now!" />
+  <meta name="keywords" content="stock market tips, trading signals, intraday trading, swing trading, stock analysis, best trading advisor, stock market advisory, free trading tips, NSE BSE tips, options trading, equity tips, telegram trading channel, zero to hero advisor" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Zero To Hero Advisor" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zero To Hero Advisor – Stock Market Trading Tips" />
+  <meta property="og:description" content="12+ years experience. 95% accuracy. Join our Telegram channel for expert trading signals." />
+  <meta property="og:url" content="https://t.me/+y5Hzbvjc2ec2NzY1" />
+
+  <!-- Poppins Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold:   #f5c842;
+      --gold2:  #ffaa00;
+      --green:  #00e676;
+      --pink:   #e91e8c;
+      --navy:   #020b18;
+      --text:   #f0eedc;
+      --muted:  #8fa3b8;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--navy);
+      background-image:
+        radial-gradient(ellipse 100% 45% at 50% 0%,   rgba(245,200,66,0.22)  0%, transparent 60%),
+        radial-gradient(ellipse 80%  40% at 50% 100%, rgba(0,230,118,0.14)   0%, transparent 55%),
+        radial-gradient(ellipse 40%  60% at -5% 50%,  rgba(233,30,140,0.10)  0%, transparent 50%),
+        radial-gradient(ellipse 40%  60% at 105% 50%, rgba(0,150,255,0.08)   0%, transparent 50%),
+        linear-gradient(160deg, #020c1e 0%, #041530 40%, #01080f 100%);
+    }
+
+    /* Candlestick canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.18;
+    }
+
+    /* Noise texture */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .p {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0%   { opacity: 0;   transform: translateY(0) scale(1); }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.1; }
+      100% { opacity: 0;   transform: translateY(-100vh) scale(0.3); }
+    }
+
+    /* ── Ticker strip ── */
+    .ticker {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 32px;
+      background: rgba(2,11,24,0.80);
+      border-bottom: 1px solid rgba(245,200,66,0.18);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 40px;
+      white-space: nowrap;
+      animation: tickerMove 24s linear infinite;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .ticker-item  { display: flex; gap: 6px; align-items: center; }
+    .ticker-up    { color: var(--green); }
+    .ticker-down  { color: #ff4d6d; }
+    .ticker-name  { color: var(--muted); }
+    @keyframes tickerMove {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Page layout ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 24px 36px;
+      text-align: center;
+    }
+
+    /* ── Logo ── */
+    .logo-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: floatIn 0.9s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .logo-glow-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold) 0deg, var(--green) 90deg, var(--pink) 180deg, var(--gold2) 270deg, var(--gold) 360deg);
+      animation: spin 5s linear infinite;
+      filter: blur(3px);
+      opacity: 0.7;
+    }
+    .logo-glow-ring2 {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(transparent 0deg, rgba(245,200,66,0.6) 60deg, transparent 120deg, rgba(0,230,118,0.5) 200deg, transparent 260deg);
+      animation: spin 3s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .logo-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      border: 3px solid rgba(255,255,255,0.15);
+      box-shadow:
+        0 0 0 1px rgba(245,200,66,0.3),
+        0 12px 50px rgba(245,200,66,0.3),
+        0 0 80px rgba(233,30,140,0.2);
+    }
+    .logo-top {
+      width: 100%; height: 52%;
+      background: linear-gradient(135deg, #e91e8c, #c2006e);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-bottom {
+      width: 100%; height: 48%;
+      background: linear-gradient(135deg, #2eb82e, #00c853);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-text-zero {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .logo-text-hero {
+      font-family: 'Poppins', sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .logo-to {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(0,0,0,0.55);
+      padding: 1px 7px;
+      border-radius: 4px;
+      letter-spacing: 2px;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.94); }
+      to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+
+    /* ── Channel name ── */
+    .channel-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(26px, 7.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fff 0%, var(--gold) 45%, var(--gold2) 70%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 22px rgba(245,200,66,0.45));
+      animation: floatIn 0.9s 0.1s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    /* ── Live badge ── */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,230,118,0.08);
+      border: 1px solid rgba(0,230,118,0.28);
+      border-radius: 50px;
+      padding: 5px 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+      animation: floatIn 0.9s 0.15s both;
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: blink 1.2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ── Gold divider ── */
+    .gold-line {
+      width: 150px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), transparent);
+      margin: 0 auto 20px;
+      animation: floatIn 0.9s 0.2s both;
+    }
+
+    /* ── Description ── */
+    .desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(13px, 3.8vw, 16px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: #cdc8a8;
+      max-width: 360px;
+      margin: 0 auto 22px;
+      animation: floatIn 0.9s 0.25s both;
+    }
+    .desc strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── Stats ── */
+    .stats {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      animation: floatIn 0.9s 0.3s both;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 14px 20px;
+      background: rgba(245,200,66,0.05);
+      border: 1px solid rgba(245,200,66,0.16);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      min-width: 90px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .stat:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245,200,66,0.4);
+    }
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(245,200,66,0.5);
+    }
+    .stat-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 18px;
+      animation: floatIn 0.9s 0.38s both;
+    }
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 32px;
+      background: linear-gradient(135deg, #f5c842 0%, #ffaa00 45%, #e6870a 100%);
+      background-size: 200% 200%;
+      border: none;
+      border-radius: 50px;
+      color: #0a0800;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(13px, 3.8vw, 16px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(245,200,66,0.4),
+        0 8px 40px rgba(245,200,66,0.45),
+        0 2px 10px rgba(0,0,0,0.5);
+      animation: btnPulse 2s ease-in-out infinite, gradShift 3s ease infinite;
+    }
+    @keyframes btnPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 1px rgba(245,200,66,0.4), 0 8px 40px rgba(245,200,66,0.45), 0 2px 10px rgba(0,0,0,0.5);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 2px rgba(245,200,66,0.6), 0 14px 60px rgba(245,200,66,0.65), 0 4px 20px rgba(0,0,0,0.6);
+      }
+    }
+    @keyframes gradShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 55%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmer 2.2s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%   { left: -100%; }
+      100% { left: 180%; }
+    }
+    .cta-btn:hover { filter: brightness(1.1); }
+
+    .tg-icon { width: 22px; height: 22px; fill: #0a0800; flex-shrink: 0; }
+
+    /* ── Trust badges ── */
+    .badges {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      animation: floatIn 0.9s 0.44s both;
+    }
+    .badge {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-icon { color: var(--green); font-size: 13px; }
+
+    /* ── Credit ── */
+    .credit {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(143,163,184,0.55);
+      animation: floatIn 0.9s 0.5s both;
+      letter-spacing: 0.3px;
+    }
+    .credit a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    .credit a:hover { color: #fff; text-shadow: 0 0 12px var(--gold); }
+
+    /* ── Mobile ── */
+    @media (max-width: 400px) {
+      .stats  { gap: 8px; }
+      .stat   { padding: 10px 14px; min-width: 80px; }
+      .stat-num { font-size: 19px; }
+      .cta-btn  { padding: 16px 20px; font-size: 13px; }
+      .badges { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background canvas -->
+<canvas id="bg-canvas"></canvas>
+<div class="noise"></div>
+<div class="particles" id="particles"></div>
+
+<!-- Live stock ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-name">NIFTY</span><span class="ticker-up">▲ 22,456.80</span></span>
+    <span class="ticker-item"><span class="ticker-name">SENSEX</span><span class="ticker-up">▲ 73,872.29</span></span>
+    <span class="ticker-item"><span class="ticker-name">BANKNIFTY</span><span class="ticker-down">▼ 48,120.55</span></span>
+    <span class="ticker-item"><span class="ticker-name">RELIANCE</span><span class="ticker-up">▲ 2,941.30</span></span>
+    <span class="ticker-item"><span class="ticker-name">TCS</span><span class="ticker-up">▲ 3,780.00</span></span>
+    <span class="ticker-item"><span class="ticker-name">INFY</span><span class="ticker-down">▼ 1,452.60</span></span>
+    <span class="ticker-item"><span class="ticker-name">HDFC</span><span class="ticker-up">▲ 1,640.15</span></span>
+    <span class="ticker-item"><span class="ticker-name">ICICI</span><span class="ticker-up">▲ 1,068.40</span></span>
+    <span class="ticker-item"><span class="ticker-name">WIPRO</span><span class="ticker-down">▼ 462.75</span></span>
+    <span class="ticker-item"><span class="ticker-name">HCLTECH</span><span class="ticker-up">▲ 1,382.20</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-name">NIFTY</span><span class="ticker-up">▲ 22,456.80</span></span>
+    <span class="ticker-item"><span class="ticker-name">SENSEX</span><span class="ticker-up">▲ 73,872.29</span></span>
+    <span class="ticker-item"><span class="ticker-name">BANKNIFTY</span><span class="ticker-down">▼ 48,120.55</span></span>
+    <span class="ticker-item"><span class="ticker-name">RELIANCE</span><span class="ticker-up">▲ 2,941.30</span></span>
+    <span class="ticker-item"><span class="ticker-name">TCS</span><span class="ticker-up">▲ 3,780.00</span></span>
+    <span class="ticker-item"><span class="ticker-name">INFY</span><span class="ticker-down">▼ 1,452.60</span></span>
+    <span class="ticker-item"><span class="ticker-name">HDFC</span><span class="ticker-up">▲ 1,640.15</span></span>
+    <span class="ticker-item"><span class="ticker-name">ICICI</span><span class="ticker-up">▲ 1,068.40</span></span>
+    <span class="ticker-item"><span class="ticker-name">WIPRO</span><span class="ticker-down">▼ 462.75</span></span>
+    <span class="ticker-item"><span class="ticker-name">HCLTECH</span><span class="ticker-up">▲ 1,382.20</span></span>
+  </div>
+</div>
+
+<!-- Main content -->
+<main class="page" role="main" itemscope itemtype="https://schema.org/Organization">
+
+  <!-- Logo -->
+  <div class="logo-wrap" aria-label="Zero To Hero Advisor Logo">
+    <div class="logo-glow-ring"></div>
+    <div class="logo-glow-ring2"></div>
+    <div class="logo-circle">
+      <div class="logo-top"><span class="logo-text-zero">ZERO</span></div>
+      <div class="logo-bottom"><span class="logo-text-hero">HERO</span></div>
+      <span class="logo-to">TO</span>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <h1 class="channel-name" itemprop="name">Zero To Hero<br>Advisor</h1>
+
+  <!-- Live badge -->
+  <div class="live-badge" role="status">
+    <span class="live-dot"></span>
+    Live Signals Active
+  </div>
+
+  <div class="gold-line"></div>
+
+  <!-- Description -->
+  <p class="desc" itemprop="description">
+    Every trade with <strong>proper research &amp; analysis</strong>.<br>
+    Your edge in NSE · BSE · Options · Intraday
+  </p>
+
+  <!-- Stats -->
+  <div class="stats" role="list">
+    <div class="stat" role="listitem">
+      <span class="stat-num">95%</span>
+      <span class="stat-label">Accuracy</span>
+    </div>
+    <div class="stat" role="listitem">
+      <span class="stat-num">12+</span>
+      <span class="stat-label">Yrs Exp</span>
+    </div>
+    <div class="stat" role="listitem">
+      <span class="stat-num">508</span>
+      <span class="stat-label">Members</span>
+    </div>
+  </div>
+
+  <!-- CTA Button -->
+  <div class="cta-wrap">
+    <a
+      class="cta-btn"
+      href="https://t.me/+y5Hzbvjc2ec2NzY1"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Join Zero To Hero Advisor Telegram Channel"
+    >
+      <svg class="tg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      Join Channel Free
+    </a>
+  </div>
+
+  <!-- Trust badges -->
+  <div class="badges" role="list">
+    <span class="badge"><span class="badge-icon">✓</span> Free Signals</span>
+    <span class="badge"><span class="badge-icon">✓</span> Daily Updates</span>
+    <span class="badge"><span class="badge-icon">✓</span> Options Tips</span>
+    <span class="badge"><span class="badge-icon">✓</span> Swing Calls</span>
+  </div>
+
+  <!-- Credit line -->
+  <div class="credit">
+    Ads managed by
+    <a href="https://t.me/+TRlJl628l-FkMWE9" target="_blank" rel="noopener noreferrer">@Nexgroww_agency</a>
+  </div>
+
+</main>
+
+<script>
+  /* ── Candlestick background canvas ── */
+  (function () {
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, candles = [];
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      buildCandles();
+      draw();
+    }
+
+    function buildCandles() {
+      candles = [];
+      const count = Math.floor(W / 16);
+      let price = H * 0.55;
+      for (let i = 0; i < count; i++) {
+        const change = (Math.random() - 0.47) * 28;
+        const open  = price;
+        price += change;
+        const close = price;
+        const high  = Math.min(open, close) - Math.random() * 18;
+        const low   = Math.max(open, close) + Math.random() * 18;
+        candles.push({ x: i * 16 + 8, open, close, high, low });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      candles.forEach(c => {
+        const bull = c.close <= c.open;
+        ctx.strokeStyle = bull ? '#00e676' : '#ff4d6d';
+        ctx.fillStyle   = bull ? 'rgba(0,230,118,0.55)' : 'rgba(255,77,109,0.55)';
+        ctx.lineWidth   = 1;
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.high);
+        ctx.lineTo(c.x, c.low);
+        ctx.stroke();
+        const top = Math.min(c.open, c.close);
+        const ht  = Math.max(Math.abs(c.close - c.open), 2);
+        ctx.fillRect(c.x - 5, top, 10, ht);
+      });
+      /* Moving average line */
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(245,200,66,0.4)';
+      ctx.lineWidth = 2;
+      let sum = 0;
+      candles.forEach((c, i) => {
+        sum += (c.open + c.close) / 2;
+        const ma = sum / (i + 1);
+        if (i === 0) ctx.moveTo(c.x, ma);
+        else ctx.lineTo(c.x, ma);
+      });
+      ctx.stroke();
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    setInterval(() => {
+      candles.forEach(c => {
+        const d = (Math.random() - 0.5) * 0.8;
+        c.open  += d; c.close += d;
+        c.high  += d; c.low   += d;
+      });
+      draw();
+    }, 1600);
+  })();
+
+  /* ── Floating particles ── */
+  (function () {
+    const container = document.getElementById('particles');
+    const colors = ['#f5c842', '#00e676', '#e91e8c', '#00d4ff', '#ffaa00'];
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'p';
+      const size = Math.random() * 4 + 2;
+      p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random() * 100}%;
+        top:${Math.random() * 100}%;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration:${8 + Math.random() * 12}s;
+        animation-delay:${Math.random() * 8}s;
+        box-shadow:0 0 ${size * 2}px currentColor;
+      `;
+      container.appendChild(p);
+    }
+  })();
+</script>
+
+<!-- Structured Data / SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Zero To Hero Advisor",
+  "description": "Expert stock market trading tips and signals with 95% accuracy. 12+ years experience in NSE BSE equity, intraday, options trading.",
+  "url": "https://t.me/+y5Hzbvjc2ec2NzY1",
+  "sameAs": ["https://t.me/+y5Hzbvjc2ec2NzY1"],
+  "knowsAbout": ["Stock Market Trading","Intraday Trading","Options Trading","Swing Trading","NSE BSE Tips"]
+}
+</script>
+</body>
+</html>
